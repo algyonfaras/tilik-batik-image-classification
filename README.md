@@ -30,29 +30,6 @@ This project was developed as an academic project to demonstrate the integration
 
 ---
 
-# 🖼️ Application Preview
-
-## Home Page
-
-> *(Add homepage screenshot here)*
-
-## Image Classification
-
-> *(Add prediction page screenshot here)*
-
-## Batik Gallery
-
-> *(Add gallery screenshot here)*
-
-## Batik Detail
-
-> *(Add detail page screenshot here)*
-
-## About Page
-
-> *(Add about page screenshot here)*
-
----
 
 # 🧠 Deep Learning Model
 
