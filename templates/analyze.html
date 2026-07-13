@@ -1,0 +1,192 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Tilik Batik – Klasifikasi Batik Semarang</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+     <!-- Place favicon.png in the root directory -->
+     <link rel="shortcut icon" href="{{ url_for('static', filename='img/group.png') }}" type="image/x-icon" />
+     <!-- Font Icons css -->
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/font-icons.css') }}">
+     <!-- plugins css -->
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/plugins.css') }}">
+     <!-- Main Stylesheet -->
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+     <!-- Responsive css -->
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+
+<body>
+
+    <a href="javascript:history.back()" class="btn-icon-back"></a>
+
+    <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- Add your site or application content here -->
+
+<!-- Body main wrapper start -->
+<div class="wrapper">
+
+   <!-- HEADER AREA START -->
+        <header class="ltn__header-area ltn__header-5 ltn__header-transparent gradient-color-4---">
+            <div class="ltn__header-top-area">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="ltn__top-bar-menu">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="top-bar-right text-right">
+                                <div class="ltn__top-bar-menu">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ltn__header-middle-area ltn__header-sticky custom-navbar plr--9---">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="site-logo-wrap">
+                                <div class="site-logo">
+                                    <a href="{{ url_for('index') }}">
+                                        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="height: 40px;">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col header-menu-column">
+                            <div class="header-menu d-none d-xl-block">
+                                <nav>
+                                    <div class="ltn__main-menu">
+                                        <ul class="custom-menu">
+                                            <li><a href="{{ url_for('index') }}">Beranda</a></li>
+                                            <li><a href="{{ url_for('analyze') }}">Pindai Batik</a></li>
+                                            <li><a href="{{ url_for('learn') }}">Galeri Batik</a></li>
+                                            <li><a href="{{ url_for('about') }}">Tentang Kami</a></li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>      
+        </header>
+        <!-- HEADER AREA END -->
+        <div class="container py-5">
+            <h3 class="mb-4 text-center fw-bold">Upload your image</h3>
+            <form id="upload-form" action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+                <!-- Teks di bawah Navbar -->
+                <a href="javascript:history.back()" class="btn-icon-back"></a>
+                    <div class="text-center mb-4">
+                        <h2 class="pindai-title">Pindai Batik</h2>
+                        <p class="pindai-description">Menelusuri Pola Batik dan Memahami Setiap Motifnya.</p>
+                    </div>
+                <!-- Upload Box -->
+                <div class="d-flex justify-content-center">
+                    <div class="upload-box">
+                        <label for="image">
+                            <img src="{{ url_for('static', filename='img/button coklat.png') }}" alt="Upload Button" />
+                            <p>Upload Gambar Batikmu</p>
+                            <input type="file" name="image" id="image" accept="image/*" required onchange="previewImage(event)">
+                        </label>
+                    </div>
+                </div>
+                <!-- Preview before submit -->
+                {% if not prediction %}
+                <div class="d-flex justify-content-center mt-4" id="image-preview" style="display: none;"></div>
+                {% endif %}
+                <!-- Submit button -->
+                <div class="d-flex justify-content-center mt-4">
+                    <button type="submit" class="btn btn-success btn-submit">SUBMIT</button>
+                </div>
+                {% if prediction %}
+                <div class="mt-5 p-4 custom-prediction-box border rounded">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 d-flex justify-content-center">
+                            <div class="p-3 bg-white border rounded shadow-sm">
+                                <img src="{{ url_for('static', filename='uploads/' + filename) }}" class="img-fluid rounded" style="max-height: 250px; object-fit: contain;">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ps-3">
+                                <h4 class="mb-3"><strong>Result:</strong></h4>
+                                <p><strong>Jenis Batik:</strong> {{ prediction }}</p>
+                                <p><strong>Confidence:</strong> {{ confidence }}%</p>
+                                <h4><strong>Description:</strong></h>
+                                <p>{{ description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </form>
+        </div>
+
+        <!-- FOOTER AREA START -->
+        <div class="ltn__copyright-area ltn__copyright-2 section-bg-2 ltn__border-top-2--- plr--5">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 col-12">
+                        <div class="ltn__copyright-design clearfix">
+                            <p>All Rights Reserved @ Company <span class="current-year"></span></p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 align-self-center">
+                        <div class="ltn__copyright-menu text-right">
+                            <ul>
+                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#">Claim</a></li>
+                                <li><a href="#">Privacy & Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- FOOTER AREA END -->
+        <script>
+            // Function to preview image before submit
+            function previewImage(event) {
+                const file = event.target.files[0]; // Get the selected file
+                const reader = new FileReader(); // Create a FileReader object
+        
+                // When the file is loaded, display the preview
+                reader.onload = function () {
+                    const previewContainer = document.getElementById('image-preview');
+                    const img = document.createElement('img'); // Create an img element
+                    img.src = reader.result; // Set the image source to the file's result
+                    img.id = 'preview-img';
+                    previewContainer.innerHTML = ''; // Clear previous preview
+                    previewContainer.appendChild(img); // Append the image to the preview container
+                    previewContainer.style.display = 'block'; // Display the preview container
+                };
+        
+                // If a file is selected, read it as a data URL
+                if (file) {
+                    reader.readAsDataURL(file);
+                }
+            }
+        </script>
+
+    </div>
+    <!-- Body main wrapper end -->
+
+    <!-- All JS Plugins -->
+    <script src="js/plugins.js"></script>
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
